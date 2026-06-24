@@ -13,7 +13,13 @@
   import type { SearchFilter } from '$lib/types';
   import { parseUtcDate } from '$lib/utils/date-time';
   import { generateId } from '$lib/utils/generate-id';
-  import { AssetTypeEnum, AssetVisibility, type MetadataSearchDto, type SmartSearchDto } from '@immich/sdk';
+  import {
+    AssetTypeEnum,
+    AssetVisibility,
+    PersonMatchMode,
+    type MetadataSearchDto,
+    type SmartSearchDto,
+  } from '@immich/sdk';
   import { Button, HStack, Modal, ModalBody, ModalFooter } from '@immich/ui';
   import { mdiTune } from '@mdi/js';
   import type { DateTime } from 'luxon';
@@ -60,6 +66,7 @@
       queryType: defaultQueryType(),
       queryAssetId: 'queryAssetId' in searchQuery ? searchQuery.queryAssetId : undefined,
       personIds: new SvelteSet('personIds' in searchQuery ? searchQuery.personIds : []),
+      personMatchMode: searchQuery.personMatchMode ?? PersonMatchMode.And,
       tagIds:
         'tagIds' in searchQuery
           ? searchQuery.tagIds === null
@@ -103,6 +110,7 @@
       ocr: undefined,
       queryType: defaultQueryType(), // retain from localStorage or default
       personIds: new SvelteSet(),
+      personMatchMode: PersonMatchMode.And,
       tagIds: new SvelteSet(),
       location: {},
       camera: {},
@@ -145,6 +153,8 @@
       isFavorite: filter.display.isFavorite || undefined,
       isNotInAlbum: filter.display.isNotInAlbum || undefined,
       personIds: filter.personIds.size > 0 ? [...filter.personIds] : undefined,
+      personMatchMode:
+        filter.personIds.size > 1 && filter.personMatchMode === PersonMatchMode.Or ? PersonMatchMode.Or : undefined,
       tagIds: filter.tagIds === null ? null : filter.tagIds.size > 0 ? [...filter.tagIds] : undefined,
       type,
       rating: filter.rating,
@@ -175,7 +185,7 @@
     <form id={formId} autocomplete="off" {onsubmit} {onreset}>
       <div class="flex flex-col gap-5 pb-10" tabindex="-1">
         <!-- PEOPLE -->
-        <SearchPeopleSection bind:selectedPeople={filter.personIds} />
+        <SearchPeopleSection bind:selectedPeople={filter.personIds} bind:personMatchMode={filter.personMatchMode} />
 
         <!-- TEXT -->
         <SearchTextSection bind:query={filter.query} bind:queryType={filter.queryType} />

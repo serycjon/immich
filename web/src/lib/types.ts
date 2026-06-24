@@ -1,6 +1,6 @@
 import { MediaType } from '$lib/constants';
 import type { TimelineAsset } from '$lib/managers/timeline-manager/types';
-import type { QueueResponseDto, ServerVersionResponseDto } from '@immich/sdk';
+import type { PersonMatchMode, QueueResponseDto, ServerVersionResponseDto } from '@immich/sdk';
 import type { ActionItem } from '@immich/ui';
 import type { DateTime } from 'luxon';
 import type { SvelteSet } from 'svelte/reactivity';
@@ -82,6 +82,7 @@ export type SearchFilter = {
   ocr?: string;
   queryType: 'smart' | 'metadata' | 'description' | 'ocr';
   personIds: SvelteSet<string>;
+  personMatchMode: PersonMatchMode;
   tagIds: SvelteSet<string> | null;
   location: SearchLocationFilter;
   queryAssetId?: string;

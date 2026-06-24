@@ -4,8 +4,8 @@
   import SearchBar from '$lib/elements/SearchBar.svelte';
   import { getPeopleThumbnailUrl } from '$lib/utils';
   import { handleError } from '$lib/utils/handle-error';
-  import { getAllPeople, type PersonResponseDto } from '@immich/sdk';
-  import { Button, LoadingSpinner, Text } from '@immich/ui';
+  import { getAllPeople, PersonMatchMode, type PersonResponseDto } from '@immich/sdk';
+  import { Button, Checkbox, Label, LoadingSpinner, Text } from '@immich/ui';
   import { mdiArrowRight, mdiClose } from '@mdi/js';
   import { t } from 'svelte-i18n';
   import type { SvelteSet } from 'svelte/reactivity';
@@ -13,9 +13,10 @@
 
   interface Props {
     selectedPeople: SvelteSet<string>;
+    personMatchMode: PersonMatchMode;
   }
 
-  let { selectedPeople = $bindable() }: Props = $props();
+  let { selectedPeople = $bindable(), personMatchMode = $bindable() }: Props = $props();
 
   let peoplePromise = getPeople();
   let showAllPeople = $state(false);
@@ -106,6 +107,18 @@
           >
             {showAllPeople ? $t('collapse') : $t('see_all_people')}
           </Button>
+        </div>
+      {/if}
+
+      {#if selectedPeople.size > 1}
+        <div class="flex items-center gap-2 mt-3">
+          <Checkbox
+            id="person-match-any-checkbox"
+            size="tiny"
+            checked={personMatchMode === PersonMatchMode.Or}
+            onCheckedChange={(checked) => (personMatchMode = checked ? PersonMatchMode.Or : PersonMatchMode.And)}
+          />
+          <Label label={$t('search_people_match_any')} for="person-match-any-checkbox" class="text-sm font-normal" />
         </div>
       {/if}
     </div>

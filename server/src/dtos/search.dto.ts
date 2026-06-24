@@ -5,7 +5,7 @@ import { Place } from 'src/database';
 import { HistoryBuilder, Property } from 'src/decorators';
 import { AlbumResponseDto } from 'src/dtos/album.dto';
 import { AssetResponseDto } from 'src/dtos/asset-response.dto';
-import { AssetOrder, AssetType, AssetVisibility } from 'src/enum';
+import { AssetOrder, AssetType, AssetVisibility, PersonMatchMode } from 'src/enum';
 import { Optional, ValidateBoolean, ValidateDate, ValidateEnum, ValidateString, ValidateUUID } from 'src/validation';
 
 class BaseSearchDto {
@@ -96,6 +96,15 @@ class BaseSearchDto {
 
   @ValidateUUID({ each: true, optional: true, description: 'Filter by person IDs' })
   personIds?: string[];
+
+  @ValidateEnum({
+    enum: PersonMatchMode,
+    name: 'PersonMatchMode',
+    optional: true,
+    default: PersonMatchMode.And,
+    description: 'Whether assets must contain all (and) or any (or) of the given people',
+  })
+  personMatchMode?: PersonMatchMode;
 
   @ValidateUUID({ each: true, optional: true, nullable: true, description: 'Filter by tag IDs' })
   tagIds?: string[] | null;

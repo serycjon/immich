@@ -63,6 +63,11 @@ export enum AssetOrder {
   Desc = 'desc',
 }
 
+export enum PersonMatchMode {
+  And = 'and',
+  Or = 'or',
+}
+
 export enum DatabaseAction {
   Create = 'CREATE',
   Update = 'UPDATE',
